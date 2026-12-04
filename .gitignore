@@ -1,0 +1,32 @@
+# Säkerhetskopior och databasfiler
+*.bak
+*.trn
+*.dif
+*.mdf
+*.ndf
+*.ldf
+*.bacpac
+
+# Autentiseringsuppgifter och lokal konfiguration
+.env
+.env.*
+*.env
+*.secrets.json
+secrets.json
+appsettings.Local.json
+appsettings.Development.json
+*.local
+*.local.*
+.vscode/settings.json
+
+# Temporära filer
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+Thumbs.db
+.DS_Store
+
+# Lokal uppgiftsbeskrivning
+/ASSIGNMENT.md
