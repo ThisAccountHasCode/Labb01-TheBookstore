@@ -84,4 +84,13 @@ CREATE TABLE Kategorier (
 ALTER TABLE Böcker
 ADD KategoriID int NULL
     REFERENCES Kategorier (ID);
-    
+
+CREATE TABLE Leverantörer (
+    ID int IDENTITY(1,1) PRIMARY KEY,
+    Namn nvarchar(200) NOT NULL,
+    Epost nvarchar(254) NULL
+);
+
+ALTER TABLE Böcker
+ADD LeverantörID int NULL
+    REFERENCES Leverantörer (ID);
