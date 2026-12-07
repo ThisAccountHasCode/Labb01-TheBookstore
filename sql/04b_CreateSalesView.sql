@@ -1,4 +1,5 @@
 -- Visar antal sålda exemplar och försäljningsvärde per kategori.
+-- Bokhandeln kan använda vyn för att jämföra kategorier och planera köp.
 
 CREATE VIEW FörsäljningPerKategori AS
 SELECT
