@@ -40,3 +40,48 @@ CREATE TABLE LagerSaldo (
     FOREIGN KEY (ButikID) REFERENCES Butiker (ID),
     FOREIGN KEY (ISBN) REFERENCES Böcker (ISBN13)
 );
+
+CREATE TABLE Förlag (
+    ID int IDENTITY(1,1) PRIMARY KEY,
+    Namn nvarchar(200) NOT NULL
+);
+
+ALTER TABLE Böcker
+ADD FörlagID int NULL
+    REFERENCES Förlag (ID);
+
+CREATE TABLE Kunder (
+    ID int IDENTITY(1,1) PRIMARY KEY,
+    Förnamn nvarchar(100) NOT NULL,
+    Efternamn nvarchar(100) NOT NULL,
+    Epost nvarchar(254) NOT NULL
+);
+
+CREATE TABLE Ordrar (
+    ID int IDENTITY(1,1) PRIMARY KEY,
+    KundID int NOT NULL,
+    ButikID int NOT NULL,
+    Orderdatum datetime2 NOT NULL,
+    FOREIGN KEY (KundID) REFERENCES Kunder (ID),
+    FOREIGN KEY (ButikID) REFERENCES Butiker (ID)
+);
+
+CREATE TABLE Orderrader (
+    OrderID int NOT NULL,
+    ISBN char(13) NOT NULL,
+    Antal int NOT NULL CHECK (Antal > 0),
+    Styckpris decimal(10,2) NOT NULL CHECK (Styckpris >= 0),
+    PRIMARY KEY (OrderID, ISBN),
+    FOREIGN KEY (OrderID) REFERENCES Ordrar (ID),
+    FOREIGN KEY (ISBN) REFERENCES Böcker (ISBN13)
+);
+
+CREATE TABLE Kategorier (
+    ID int IDENTITY(1,1) PRIMARY KEY,
+    Namn nvarchar(100) NOT NULL
+);
+
+ALTER TABLE Böcker
+ADD KategoriID int NULL
+    REFERENCES Kategorier (ID);
+    
