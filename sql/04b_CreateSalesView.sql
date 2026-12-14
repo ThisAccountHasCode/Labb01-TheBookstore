@@ -1,5 +1,8 @@
--- Visar antal sålda exemplar och försäljningsvärde per kategori.
--- Bokhandeln kan använda vyn för att jämföra kategorier och planera köp.
+-- Vyn visar antal sålda exemplar och försäljningsvärde per kategori,
+-- beräknat med orderradernas styckpriser. Bokhandeln kan jämföra
+-- efterfrågan och omsättning för att planera inköp och sortiment,
+-- till exempel större lager eller mer hyllutrymme för populära kategorier.
+-- Försäljningsvärdet är inte vinst, eftersom inköpskostnader inte ingår.
 
 CREATE VIEW FörsäljningPerKategori AS
 SELECT
